@@ -1,42 +1,13 @@
-# Mini Print Lab
+# PrintLab Studio v2
 
-A browser-based 3D printing configurator prototype built with Next.js, React and Three.js.
+## Run
+`npm install` then `npm run dev`, open http://localhost:3000.
 
-## Run locally
+## Deploy
+Push this folder to GitHub and import it at https://vercel.com/new. No environment variables are needed for the frontend demo.
 
-```bash
-npm install
-npm run dev
-```
+## Real slicing
+Vercel hosts the frontend and lightweight API proxy. It is not the recommended place to run CPU-heavy slicing. Deploy an OrcaSlicer or PrusaSlicer CLI worker separately and set `SLICER_WORKER_URL` in Vercel. The worker must accept multipart form fields `model` and `settings` (JSON), then return G-code as the response body. The proxy is implemented at `/api/slice`; the worker itself is not included.
 
-Open http://localhost:3000.
-
-## Deploy to Vercel
-
-1. Create a GitHub repository and push this project.
-2. In Vercel, choose **Add New → Project** and import the repository.
-3. Keep the detected Next.js settings and deploy.
-4. No environment variables are required.
-
-## Supported uploads
-
-- `.obj`
-- `.stl`
-- `.3mf`
-
-Model files are parsed locally in the browser; this prototype does not upload them to a server.
-
-## Important limitations
-
-This is an experiment, not a production slicer or quoting engine.
-
-- OBJ and STL do not reliably encode physical units. The app assumes the file coordinates represent millimetres.
-- The layer slider is a horizontal clipping-plane preview, not real sliced toolpaths.
-- Volume uses a signed-triangle mesh calculation. It is most meaningful for closed, consistently oriented meshes. Open, overlapping or non-manifold meshes can produce incorrect results.
-- Weight is a rough estimate based on solid mesh volume, material density, infill and a simplified shell allowance. It does not model exact perimeters, top/bottom skin, supports, modifiers, purge or printer-specific extrusion.
-- Print time is a rough heuristic, not a G-code estimate.
-- The displayed price formula is illustrative and should be replaced with your own pricing policy.
-
-## Next technical step
-
-For trustworthy estimates and real layer-by-layer toolpaths, integrate a slicer such as PrusaSlicer or CuraEngine on a separate worker service. Keep long-running slicing jobs out of short browser/serverless request paths.
+## Accuracy and safety
+Printer lists are illustrative and not validated machine profiles. Select exact printer/firmware/nozzle/filament profiles before real slicing. G-code is machine-specific. The layer slider is a clipping-plane preview, not real toolpaths. Weight/time/price are rough estimates. OBJ/STL units are assumed to be mm. Mesh volume can be inaccurate for open or non-manifold models.

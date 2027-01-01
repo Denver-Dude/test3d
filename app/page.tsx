@@ -1,5 +1,1 @@
-import PrintLab from "./print-lab";
-
-export default function Home() {
-  return <PrintLab />;
-}
+import Studio from "./studio"; export default function Page(){return <Studio/>}
